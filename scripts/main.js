@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalYear = document.getElementById("modalYear");
   const modalGenre = document.getElementById("modalGenre");
   const modalDescription = document.getElementById("modalDescription");
+  const loading = document.getElementById("loading");
   let currentBooks = [];
 
   // ==========================
@@ -92,6 +93,8 @@ document.addEventListener("DOMContentLoaded", () => {
     booksGrid.innerHTML = "";
     emptyState.classList.add("hidden");
 
+    loading.classList.remove("hidden");
+
     try {
       const response = await fetch(
         `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}&maxResults=20&key=${API_KEY}`,
@@ -104,14 +107,20 @@ document.addEventListener("DOMContentLoaded", () => {
       const data = await response.json();
 
       if (!data.items || data.items.length === 0) {
+        loading.classList.add("hidden");
+
         emptyState.classList.remove("hidden");
+
         return;
       }
 
       currentBooks = data.items;
       renderBooks(currentBooks);
+      loading.classList.add("hidden");
     } catch (error) {
       console.error("Google Books API:", error);
+
+      loading.classList.add("hidden");
 
       emptyState.textContent = "Unable to load books. Please try again later.";
 
@@ -251,5 +260,5 @@ ${category}
   // INITIAL LOAD
   // ==========================
 
-  searchBooks("classic literature");
+  searchBooks("bestseller");
 });

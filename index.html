@@ -38,24 +38,28 @@
   </div>
 
   <section class="recommended-reads">
-
+  
     <div class="section-header">
       <h2 class="section-title">
         Recommended Reads
       </h2>
-
+  
       <p class="section-subtitle">
         Search for any book in the world.
       </p>
     </div>
-
+    <div class="loading hidden" id="loading">
+      <div class="spinner"></div>
+      <p>Loading books...</p>
+    </div>
+  
     <div class="books-grid" id="booksGrid">
     </div>
-
+  
     <p class="empty-state hidden" id="emptyState">
       📚 No books found.
     </p>
-
+  
   </section>
 
   <div class="modal-overlay" id="modalOverlay">
