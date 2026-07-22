@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroQuote = document.getElementById('heroQuote');
   const heroQuoteAuthor = document.getElementById('heroQuoteAuthor');
   const searchInput = document.querySelector('.search-input');
+  const randomBookButton = document.getElementById('randomBookButton');
 
   const quotes = [
     {
@@ -150,6 +151,12 @@ document.addEventListener('DOMContentLoaded', () => {
     modalClose.focus();
   }
 
+  function openRandomBook() {
+    const randomIndex = Math.floor(Math.random() * bookCards.length);
+
+    openModal(bookCards[randomIndex]);
+  }
+
   function closeModal() {
     modalOverlay.classList.remove('is-open');
     document.body.style.overflow = '';
@@ -171,6 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   modalClose.addEventListener('click', closeModal);
+  randomBookButton.addEventListener('click', openRandomBook);
 
   modalOverlay.addEventListener('click', (event) => {
     if (event.target === modalOverlay) {

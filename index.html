@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
   </head>
   <body>
     <header class="hero">
@@ -22,10 +23,16 @@
       <form class="search-form">
         <input type="text" placeholder="Search by title, author or ISBN..." class="search-input" required>
         <button type="submit" class="search-button">
-          <img src="assets/icons/search-icon.svg" alt="Ícone de lupa" class="search-icon">
+          <i data-lucide="search"></i>
         </button>
       </form>
     </section>
+
+    <div class="hero-actions">
+      <button class="random-book-button" id="randomBookButton">
+        🎲 Find an Unexpected Read
+      </button>
+    </div>
 
     <section class="recommended-reads">
       <div class="section-header">
@@ -137,6 +144,7 @@
     </div>
 
     <script src="scripts/main.js"></script>
+    <script>lucide.createIcons();</script>
   </body>
 </html>
 
