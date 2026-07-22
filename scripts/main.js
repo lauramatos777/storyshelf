@@ -15,6 +15,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const heroQuote = document.getElementById("heroQuote");
   const heroQuoteAuthor = document.getElementById("heroQuoteAuthor");
+  const modalOverlay = document.getElementById("modalOverlay");
+  const modalClose = document.getElementById("modalClose");
+
+  const modalCover = document.getElementById("modalCover");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalAuthor = document.getElementById("modalAuthor");
+  const modalYear = document.getElementById("modalYear");
+  const modalGenre = document.getElementById("modalGenre");
+  const modalDescription = document.getElementById("modalDescription");
   let currentBooks = [];
 
   // ==========================
@@ -180,7 +189,34 @@ ${category}
   }
 
   function openModal(book) {
-    alert(book.volumeInfo.title);
+    const info = book.volumeInfo;
+
+    modalCover.src =
+      info.imageLinks?.thumbnail ??
+      "https://placehold.co/300x450/F7F3EB/8C5A3C?text=No+Cover";
+
+    modalCover.alt = info.title;
+
+    modalTitle.textContent = info.title;
+
+    modalAuthor.textContent = info.authors?.join(", ") ?? "Unknown author";
+
+    modalYear.textContent = info.publishedDate?.substring(0, 4) ?? "----";
+
+    modalGenre.textContent = info.categories?.[0] ?? "Book";
+
+    modalDescription.innerHTML =
+      info.description ?? "No description available.";
+
+    modalOverlay.classList.add("is-open");
+
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove("is-open");
+
+    document.body.style.overflow = "";
   }
 
   // ==========================
@@ -195,6 +231,20 @@ ${category}
     if (!query) return;
 
     searchBooks(query);
+  });
+
+  modalClose.addEventListener("click", closeModal);
+
+  modalOverlay.addEventListener("click", (event) => {
+    if (event.target === modalOverlay) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeModal();
+    }
   });
 
   // ==========================
