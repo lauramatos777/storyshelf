@@ -1,0 +1,139 @@
+:root {
+  --background-color: #F7F3EB;
+  --primary-color: #8C5A3C;
+  --highlight-color: #C98C4A;
+  --secondary-color: #6E7A58;
+  --text-color: #3D3026;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem;
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin: 0.5rem 0;
+}
+
+.hero-text {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+.search-bar {
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 2px solid var(--secondary-color);
+  font-size: 1rem;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.search-button {
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  margin-left: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  fill: var(--highlight-color);
+}
+
+.search-button:hover {
+  background-color: var(--highlight-color);
+  transition: background-color 0.3s;
+}
+
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 5%;
+  left: 10%;
+  width: 50px;
+  height: 50px;
+  background: url('assets/icons/leaf.svg') no-repeat center;
+  background-size: contain;
+  opacity: 0.1;
+  transform: rotate(-10deg);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  right: 10%;
+  width: 40px;
+  height: 40px;
+  background: url('assets/icons/branch.svg') no-repeat center;
+  background-size: contain;
+  opacity: 0.1;
+  transform: rotate(5deg);
+}
+
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-text {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+
+  .search-bar {
+    padding: 1rem;
+  }
+}
