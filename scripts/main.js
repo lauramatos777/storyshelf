@@ -26,7 +26,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalDescription = document.getElementById("modalDescription");
   const loading = document.getElementById("loading");
   const randomBookButton = document.getElementById("randomBookButton");
+  const favoritesPanel = document.getElementById("favoritesPanel");
+  const favoritesToggle = document.getElementById("favoritesToggle");
+  const closeFavorites = document.getElementById("closeFavorites");
+  const favoritesList = document.getElementById("favoritesList");
   let currentBooks = [];
+  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
   let debounceTimer;
 
   // ==========================
@@ -134,6 +139,65 @@ document.addEventListener("DOMContentLoaded", () => {
   // RENDER
   // ==========================
 
+  function saveFavorites() {
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+  }
+
+  function isFavorite(bookId) {
+    return favorites.some((book) => book.id === bookId);
+  }
+
+  function toggleFavorite(book, button) {
+    const index = favorites.findIndex((item) => item.id === book.id);
+
+    if (index >= 0) {
+      favorites.splice(index, 1);
+    } else {
+      favorites.push(book);
+    }
+
+    saveFavorites();
+
+    button.querySelector(".favorite-icon").classList.toggle("is-favorite");
+  }
+
+  function renderFavorites() {
+    favoritesList.innerHTML = "";
+
+    if (favorites.length === 0) {
+      favoritesList.innerHTML = `
+            <p>No favorite books yet.</p>
+        `;
+
+      return;
+    }
+
+    favorites.forEach((book) => {
+      const info = book.volumeInfo;
+
+      favoritesList.innerHTML += `
+
+        <div class="favorite-item">
+
+            <img
+                src="${info.imageLinks?.thumbnail ?? "https://placehold.co/60x90"}"
+                class="favorite-cover"
+            >
+
+            <div>
+
+                <strong>${info.title}</strong>
+
+                <p>${info.authors?.join(", ") ?? "Unknown author"}</p>
+
+            </div>
+
+        </div>
+
+        `;
+    });
+  }
+
   function renderBooks(books) {
     booksGrid.innerHTML = "";
 
@@ -158,7 +222,19 @@ document.addEventListener("DOMContentLoaded", () => {
       card.dataset.index = index;
 
       card.innerHTML = `
-            
+<button class="favorite-button" aria-label="Favorite book">
+
+<svg
+class="favorite-icon ${isFavorite(book.id) ? "is-favorite" : ""}"
+viewBox="0 0 24 24"
+fill="currentColor">
+
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5A4.5 4.5 0 016.5 4c1.74 0 3.41.81 4.5 2.09A6.02 6.02 0 0115.5 4 4.5 4.5 0 0120 8.5c0 3.78-3.4 6.86-8.55 11.54z"/>
+
+</svg>
+
+</button>
+
 <img
 class="book-cover"
 src="${image}"
@@ -188,13 +264,19 @@ ${category}
 </div>
 
 </div>
-
 `;
 
       booksGrid.appendChild(card);
 
+      const favoriteButton = card.querySelector(".favorite-button");
+
+      favoriteButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        toggleFavorite(book, favoriteButton);
+      });
+
       card.addEventListener("click", () => {
-      openModal(book);
+        openModal(book);
       });
     });
   }
@@ -245,6 +327,16 @@ ${category}
       randomBookButton.textContent = "🎲 Discover a Random Book";
     }, 500);
   }
+
+  favoritesToggle.addEventListener("click", () => {
+    renderFavorites();
+
+    favoritesPanel.classList.add("open");
+  });
+
+  closeFavorites.addEventListener("click", () => {
+    favoritesPanel.classList.remove("open");
+  });
 
   function handleSearch() {
     const query = searchInput.value.trim();
