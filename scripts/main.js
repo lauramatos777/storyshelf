@@ -4,156 +4,140 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  // ==========================
+  // ELEMENTOS
+  // ==========================
 
-    // ==========================
-    // ELEMENTOS
-    // ==========================
+  const booksGrid = document.getElementById("booksGrid");
+  const searchForm = document.querySelector(".search-form");
+  const searchInput = document.querySelector(".search-input");
+  const emptyState = document.getElementById("emptyState");
 
-    const booksGrid = document.getElementById("booksGrid");
-    const searchForm = document.querySelector(".search-form");
-    const searchInput = document.querySelector(".search-input");
-    const emptyState = document.getElementById("emptyState");
+  const heroQuote = document.getElementById("heroQuote");
+  const heroQuoteAuthor = document.getElementById("heroQuoteAuthor");
+  let currentBooks = [];
 
-    const heroQuote = document.getElementById("heroQuote");
-    const heroQuoteAuthor = document.getElementById("heroQuoteAuthor");
+  // ==========================
+  // QUOTES
+  // ==========================
 
-    // ==========================
-    // QUOTES
-    // ==========================
+  const quotes = [
+    {
+      text: "A room without books is like a body without a soul.",
+      author: "Cicero",
+    },
+    {
+      text: "Books are a uniquely portable magic.",
+      author: "Stephen King",
+    },
+    {
+      text: "There is no friend as loyal as a book.",
+      author: "Ernest Hemingway",
+    },
+    {
+      text: "Reading brings us unknown friends.",
+      author: "Honoré de Balzac",
+    },
+    {
+      text: "Today a reader, tomorrow a leader.",
+      author: "Margaret Fuller",
+    },
+    {
+      text: "Once you learn to read, you will be forever free.",
+      author: "Frederick Douglass",
+    },
+    {
+      text: "A reader lives a thousand lives before he dies.",
+      author: "George R. R. Martin",
+    },
+    {
+      text: "Books are mirrors: you only see in them what you already have inside you.",
+      author: "Carlos Ruiz Zafón",
+    },
+    {
+      text: "Reading is dreaming with open eyes.",
+      author: "Anonymous",
+    },
+    {
+      text: "The only thing that you absolutely have to know is the location of the library.",
+      author: "Albert Einstein",
+    },
+  ];
 
-    const quotes = [
-        {
-            text: "A room without books is like a body without a soul.",
-            author: "Cicero"
-        },
-        {
-            text: "Books are a uniquely portable magic.",
-            author: "Stephen King"
-        },
-        {
-            text: "There is no friend as loyal as a book.",
-            author: "Ernest Hemingway"
-        },
-        {
-            text: "Reading brings us unknown friends.",
-            author: "Honoré de Balzac"
-        },
-        {
-            text: "Today a reader, tomorrow a leader.",
-            author: "Margaret Fuller"
-        },
-        {
-            text: "Once you learn to read, you will be forever free.",
-            author: "Frederick Douglass"
-        },
-        {
-            text: "A reader lives a thousand lives before he dies.",
-            author: "George R. R. Martin"
-        },
-        {
-            text: "Books are mirrors: you only see in them what you already have inside you.",
-            author: "Carlos Ruiz Zafón"
-        },
-        {
-            text: "Reading is dreaming with open eyes.",
-            author: "Anonymous"
-        },
-        {
-            text: "The only thing that you absolutely have to know is the location of the library.",
-            author: "Albert Einstein"
-        }
-    ];
+  function loadRandomQuote() {
+    const random = quotes[Math.floor(Math.random() * quotes.length)];
 
-    function loadRandomQuote() {
+    heroQuote.textContent = `"${random.text}"`;
+    heroQuoteAuthor.textContent = `— ${random.author}`;
+  }
 
-        const random =
-            quotes[Math.floor(Math.random() * quotes.length)];
+  loadRandomQuote();
 
-        heroQuote.textContent = `"${random.text}"`;
-        heroQuoteAuthor.textContent = `— ${random.author}`;
+  // ==========================
+  // GOOGLE BOOKS
+  // ==========================
 
-    }
+  const API_KEY = "AIzaSyBBcvkyHrEQDdIZKLPsRjaKGqne-m6pW9I";
 
-    loadRandomQuote();
-
-    // ==========================
-    // GOOGLE BOOKS
-    // ==========================
-
-    const API_KEY = "AIzaSyBBcvkyHrEQDdIZKLPsRjaKGqne-m6pW9I";
-
-    async function searchBooks(query) {
-
+  async function searchBooks(query) {
     booksGrid.innerHTML = "";
     emptyState.classList.add("hidden");
 
     try {
+      const response = await fetch(
+        `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}&maxResults=20&key=${API_KEY}`,
+      );
 
-        const response = await fetch(
-            `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}&maxResults=20&key=${API_KEY}`
-        );
+      if (!response.ok) {
+        throw new Error(`HTTP Error: ${response.status}`);
+      }
 
-        if (!response.ok) {
-            throw new Error(`HTTP Error: ${response.status}`);
-        }
+      const data = await response.json();
 
-        const data = await response.json();
-
-        if (!data.items || data.items.length === 0) {
-            emptyState.classList.remove("hidden");
-            return;
-        }
-
-        renderBooks(data.items);
-
-    } catch (error) {
-
-        console.error("Google Books API:", error);
-
-        emptyState.textContent =
-            "Unable to load books. Please try again later.";
-
+      if (!data.items || data.items.length === 0) {
         emptyState.classList.remove("hidden");
+        return;
+      }
+
+      currentBooks = data.items;
+      renderBooks(currentBooks);
+    } catch (error) {
+      console.error("Google Books API:", error);
+
+      emptyState.textContent = "Unable to load books. Please try again later.";
+
+      emptyState.classList.remove("hidden");
     }
-}
+  }
 
-    // ==========================
-    // RENDER
-    // ==========================
+  // ==========================
+  // RENDER
+  // ==========================
 
-    function renderBooks(books) {
+  function renderBooks(books) {
+    booksGrid.innerHTML = "";
 
-        booksGrid.innerHTML = "";
+    books.forEach((book, index) => {
+      const info = book.volumeInfo;
 
-        books.forEach(book => {
+      const image =
+        info.imageLinks?.thumbnail ??
+        "https://placehold.co/300x450/F7F3EB/8C5A3C?text=No+Cover";
 
-            const info = book.volumeInfo;
+      const author = info.authors?.join(", ") ?? "Unknown author";
 
-            const image =
-                info.imageLinks?.thumbnail ??
-                "https://placehold.co/300x450/F7F3EB/8C5A3C?text=No+Cover";
+      const year = info.publishedDate?.substring(0, 4) ?? "----";
 
-            const author =
-                info.authors?.join(", ") ??
-                "Unknown author";
+      const category = info.categories?.[0] ?? "Book";
 
-            const year =
-                info.publishedDate?.substring(0, 4) ??
-                "----";
+      const description = info.description ?? "No description available.";
 
-            const category =
-                info.categories?.[0] ??
-                "Book";
+      const card = document.createElement("article");
 
-            const description =
-                info.description ??
-                "No description available.";
+      card.className = "book-card";
+      card.dataset.index = index;
 
-            const card = document.createElement("article");
-
-            card.className = "book-card";
-
-            card.innerHTML = `
+      card.innerHTML = `
             
 <img
 class="book-cover"
@@ -187,32 +171,35 @@ ${category}
 
 `;
 
-            booksGrid.appendChild(card);
+      booksGrid.appendChild(card);
 
-        });
-
-    }
-
-    // ==========================
-    // SEARCH
-    // ==========================
-
-    searchForm.addEventListener("submit", (event) => {
-
-        event.preventDefault();
-
-        const query = searchInput.value.trim();
-
-        if (!query) return;
-
-        searchBooks(query);
-
+      card.addEventListener("click", () => {
+      openModal(book);
+      });
     });
+  }
 
-    // ==========================
-    // INITIAL LOAD
-    // ==========================
+  function openModal(book) {
+    alert(book.volumeInfo.title);
+  }
 
-    searchBooks("classic literature");
+  // ==========================
+  // SEARCH
+  // ==========================
 
+  searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const query = searchInput.value.trim();
+
+    if (!query) return;
+
+    searchBooks(query);
+  });
+
+  // ==========================
+  // INITIAL LOAD
+  // ==========================
+
+  searchBooks("classic literature");
 });
