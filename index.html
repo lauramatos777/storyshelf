@@ -30,7 +30,7 @@
       </div>
 
       <div class="books-grid">
-        <article class="book-card">
+        <article class="book-card" tabindex="0" role="button" aria-haspopup="dialog" data-description="A hidden garden holds the memories of a family who chose silence over truth. As its walls crumble, one woman must decide whether to let the past bloom again.">
           <img src="https://placehold.co/300x450/8C5A3C/F7F3EB?text=The+Silent+Garden" alt="Capa do livro The Silent Garden" class="book-cover">
           <div class="book-info">
             <h3 class="book-title">The Silent Garden</h3>
@@ -42,7 +42,7 @@
           </div>
         </article>
 
-        <article class="book-card">
+        <article class="book-card" tabindex="0" role="button" aria-haspopup="dialog" data-description="As the leaves fall over a small coastal town, an unexpected friendship reshapes the lives of two strangers grieving in very different ways.">
           <img src="https://placehold.co/300x450/6E7A58/F7F3EB?text=Winds+of+Autumn" alt="Capa do livro Winds of Autumn" class="book-cover">
           <div class="book-info">
             <h3 class="book-title">Winds of Autumn</h3>
@@ -54,7 +54,7 @@
           </div>
         </article>
 
-        <article class="book-card">
+        <article class="book-card" tabindex="0" role="button" aria-haspopup="dialog" data-description="A gentle guide to finding stillness in a noisy world, blending mindfulness practices with honest reflections on modern anxiety.">
           <img src="https://placehold.co/300x450/C98C4A/3D3026?text=A+Quiet+Mind" alt="Capa do livro A Quiet Mind" class="book-cover">
           <div class="book-info">
             <h3 class="book-title">A Quiet Mind</h3>
@@ -66,7 +66,7 @@
           </div>
         </article>
 
-        <article class="book-card">
+        <article class="book-card" tabindex="0" role="button" aria-haspopup="dialog" data-description="A crew of misfits sets sail on a forgotten route, chasing a legend that may cost them everything they have left to lose.">
           <img src="https://placehold.co/300x450/8C5A3C/F7F3EB?text=The+Last+Voyage" alt="Capa do livro The Last Voyage" class="book-cover">
           <div class="book-info">
             <h3 class="book-title">The Last Voyage</h3>
@@ -78,7 +78,7 @@
           </div>
         </article>
 
-        <article class="book-card">
+        <article class="book-card" tabindex="0" role="button" aria-haspopup="dialog" data-description="Unsent letters found in an old bookstore reveal a love story that spans decades, told entirely through words never delivered.">
           <img src="https://placehold.co/300x450/6E7A58/F7F3EB?text=Letters+to+No+One" alt="Capa do livro Letters to No One" class="book-cover">
           <div class="book-info">
             <h3 class="book-title">Letters to No One</h3>
@@ -90,7 +90,7 @@
           </div>
         </article>
 
-        <article class="book-card">
+        <article class="book-card" tabindex="0" role="button" aria-haspopup="dialog" data-description="A detective returns to her hometown to solve a decades-old disappearance, only to find the truth closer to home than she imagined.">
           <img src="https://placehold.co/300x450/C98C4A/3D3026?text=Shadows+of+the+Past" alt="Capa do livro Shadows of the Past" class="book-cover">
           <div class="book-info">
             <h3 class="book-title">Shadows of the Past</h3>
@@ -102,7 +102,7 @@
           </div>
         </article>
 
-        <article class="book-card">
+        <article class="book-card" tabindex="0" role="button" aria-haspopup="dialog" data-description="A collection of intimate verses exploring the spaces between words, silence, and the quiet courage of everyday life.">
           <img src="https://placehold.co/300x450/8C5A3C/F7F3EB?text=Between+the+Lines" alt="Capa do livro Between the Lines" class="book-cover">
           <div class="book-info">
             <h3 class="book-title">Between the Lines</h3>
@@ -115,7 +115,26 @@
         </article>
       </div>
     </section>
+
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="book-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="Fechar detalhes do livro">&times;</button>
+        <img src="" alt="" class="modal-cover" id="modalCover">
+        <div class="modal-info">
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-author" id="modalAuthor"></p>
+          <div class="modal-meta">
+            <span class="modal-year" id="modalYear"></span>
+            <span class="modal-genre" id="modalGenre"></span>
+          </div>
+          <p class="modal-description" id="modalDescription"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
   </body>
 </html>
+
 
 
