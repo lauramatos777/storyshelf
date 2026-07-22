@@ -157,7 +157,7 @@ body {
   left: 10%;
   width: 50px;
   height: 50px;
-  background: url('assets/icons/leaf.svg') no-repeat center;
+  background: url('../assets/icons/leaf.svg') no-repeat center;
   background-size: contain;
   opacity: 0.1;
   transform: rotate(-10deg);
@@ -170,7 +170,7 @@ body {
   right: 10%;
   width: 40px;
   height: 40px;
-  background: url('assets/icons/branch.svg') no-repeat center;
+  background: url('../assets/icons/branch.svg') no-repeat center;
   background-size: contain;
   opacity: 0.1;
   transform: rotate(5deg);
@@ -243,7 +243,7 @@ body {
   aspect-ratio: 2 / 3;
   object-fit: cover;
   display: block;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background-color: #ece6dc;
 }
 
 .book-info {
