@@ -176,11 +176,23 @@ body {
   transform: rotate(5deg);
 }
 
-
 .recommended-reads {
   width: 100%;
   padding: 3rem 2rem 5rem;
   box-sizing: border-box;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 1rem;
+  color: var(--primary-color);
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.hidden {
+  display: none;
 }
 
 .section-header {

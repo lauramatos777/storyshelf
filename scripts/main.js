@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroQuoteAuthor = document.getElementById('heroQuoteAuthor');
   const searchInput = document.querySelector('.search-input');
   const randomBookButton = document.getElementById('randomBookButton');
+  const emptyState = document.getElementById('emptyState');
 
   const quotes = [
     {
@@ -69,24 +70,30 @@ document.addEventListener('DOMContentLoaded', () => {
     heroQuoteAuthor.textContent = `— ${randomQuote.author}`;
   }
 
-  function filterBooks(searchTerm) {
-    const normalizedSearch = searchTerm.trim().toLowerCase();
+function filterBooks(searchTerm) {
+  const normalizedSearch = searchTerm.trim().toLowerCase();
 
-    bookCards.forEach((card) => {
-      const title = card.querySelector(".book-title").textContent.toLowerCase();
-      const author = card
-        .querySelector(".book-author")
-        .textContent.toLowerCase();
-      const genre = card.querySelector(".book-genre").textContent.toLowerCase();
+  let visibleBooks = 0;
 
-      const matches =
-        title.includes(normalizedSearch) ||
-        author.includes(normalizedSearch) ||
-        genre.includes(normalizedSearch);
+  bookCards.forEach((card) => {
+    const title = card.querySelector(".book-title").textContent.toLowerCase();
+    const author = card.querySelector(".book-author").textContent.toLowerCase();
+    const genre = card.querySelector(".book-genre").textContent.toLowerCase();
 
-      card.classList.toggle("hidden", !matches);
-    });
-  }
+    const matches =
+      title.includes(normalizedSearch) ||
+      author.includes(normalizedSearch) ||
+      genre.includes(normalizedSearch);
+
+    card.classList.toggle("hidden", !matches);
+
+    if (matches) {
+      visibleBooks++;
+    }
+  });
+
+  emptyState.classList.toggle("hidden", visibleBooks > 0);
+}
 
   loadRandomQuote();
 
