@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalDescription = document.getElementById("modalDescription");
   const loading = document.getElementById("loading");
   let currentBooks = [];
+  let debounceTimer;
 
   // ==========================
   // QUOTES
@@ -228,6 +229,22 @@ ${category}
     document.body.style.overflow = "";
   }
 
+  function handleSearch() {
+    const query = searchInput.value.trim();
+
+    if (!query) {
+      booksGrid.innerHTML = "";
+      emptyState.classList.add("hidden");
+
+      // Carrega novamente a busca padrão
+      searchBooks("bestseller");
+
+      return;
+    }
+
+    searchBooks(query);
+  }
+
   // ==========================
   // SEARCH
   // ==========================
@@ -235,12 +252,20 @@ ${category}
   searchForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const query = searchInput.value.trim();
-
-    if (!query) return;
-
-    searchBooks(query);
+    handleSearch();
   });
+
+  searchInput.addEventListener("input", () => {
+
+    clearTimeout(debounceTimer);
+
+    debounceTimer = setTimeout(() => {
+
+        handleSearch();
+
+    }, 500);
+
+});
 
   modalClose.addEventListener("click", closeModal);
 
