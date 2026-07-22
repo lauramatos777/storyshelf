@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalDescription = document.getElementById('modalDescription');
   const heroQuote = document.getElementById('heroQuote');
   const heroQuoteAuthor = document.getElementById('heroQuoteAuthor');
+  const searchInput = document.querySelector('.search-input');
 
   const quotes = [
     {
@@ -67,7 +68,32 @@ document.addEventListener('DOMContentLoaded', () => {
     heroQuoteAuthor.textContent = `— ${randomQuote.author}`;
   }
 
+  function filterBooks(searchTerm) {
+    const normalizedSearch = searchTerm.trim().toLowerCase();
+
+    bookCards.forEach((card) => {
+      const title = card.querySelector(".book-title").textContent.toLowerCase();
+      const author = card
+        .querySelector(".book-author")
+        .textContent.toLowerCase();
+      const genre = card.querySelector(".book-genre").textContent.toLowerCase();
+
+      const matches =
+        title.includes(normalizedSearch) ||
+        author.includes(normalizedSearch) ||
+        genre.includes(normalizedSearch);
+
+      card.classList.toggle("hidden", !matches);
+    });
+  }
+
   loadRandomQuote();
+
+  searchInput.addEventListener("input", (event) => {
+    filterBooks(event.target.value);
+  });
+
+  
 
   let lastFocusedElement = null;
 
