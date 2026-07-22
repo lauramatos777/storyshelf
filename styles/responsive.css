@@ -1,0 +1,57 @@
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-text {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+
+  .quote-text {
+    font-size: 1rem;
+  }
+  
+  .quote-author {
+    font-size: .85rem;
+  }
+
+  .search-bar {
+    padding: 1rem;
+  }
+
+  .recommended-reads {
+    padding: 2.5rem 1.2rem 3rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .book-modal {
+    flex-direction: column;
+    padding: 1.5rem;
+    max-height: 90vh;
+  }
+
+  .modal-cover {
+    width: 100%;
+    min-width: 0;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  .modal-info {
+    text-align: center;
+    align-items: center;
+  }
+
+  .modal-meta {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,79 @@
+.hero {
+  text-align: center;
+  padding: 2rem;
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-quote {
+  max-width: 700px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.hero-actions{
+    margin-top:1.5rem;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin: 0.5rem 0;
+}
+
+.hero-text {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 5%;
+  left: 10%;
+  width: 50px;
+  height: 50px;
+  background: url('../assets/icons/leaf.svg') no-repeat center;
+  background-size: contain;
+  opacity: 0.1;
+  transform: rotate(-10deg);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  right: 10%;
+  width: 40px;
+  height: 40px;
+  background: url('../assets/icons/branch.svg') no-repeat center;
+  background-size: contain;
+  opacity: 0.1;
+  transform: rotate(5deg);
+}
+
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--secondary-color);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.quote-author {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--primary-color);
+  letter-spacing: 0.05em;
+}

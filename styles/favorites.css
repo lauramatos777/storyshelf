@@ -1,0 +1,167 @@
+.favorite-button:hover{
+
+    transform:scale(1.08);
+
+}
+
+.favorite-icon{
+    width:22px;
+    height:22px;
+
+    color:#8C5A3C;
+
+    transition:.25s;
+
+    fill:transparent;
+}
+
+.favorite-icon.is-favorite{
+
+    color:#d9485f;
+    fill:#d9485f;
+
+}
+
+.favorites-toggle{
+    position:fixed;
+
+    top:30px;
+    left:30px;
+
+    width:60px;
+    height:60px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:var(--primary-color);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:22px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+    transition:.3s;
+}
+
+.favorites-toggle:hover{
+
+    transform:scale(1.08);
+
+}
+
+.favorites-count{
+
+    position:absolute;
+
+    top:-6px;
+    right:-6px;
+
+    width:22px;
+    height:22px;
+
+    border-radius:50%;
+
+    background:#d9485f;
+
+    color:white;
+
+    font-size:12px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:bold;
+
+}
+
+.favorites-panel{
+
+    position:fixed;
+
+    top:0;
+    left:-360px;
+
+    width:340px;
+
+    height:100vh;
+
+    background:white;
+
+    box-shadow:8px 0 40px rgba(0,0,0,.15);
+
+    transition:left .35s;
+
+    z-index:1000;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.favorites-panel.open{
+
+    left:0;
+
+}
+
+.favorites-header{
+
+    padding:24px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    border-bottom:1px solid #ececec;
+
+}
+
+.favorites-list{
+
+    padding:20px;
+
+    overflow:auto;
+
+    flex:1;
+
+}
+
+.favorite-button{
+
+    position:absolute;
+
+    top:14px;
+    right:14px;
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.95);
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    transition:.25s;
+
+}
