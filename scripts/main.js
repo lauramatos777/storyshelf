@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalGenre = document.getElementById("modalGenre");
   const modalDescription = document.getElementById("modalDescription");
   const loading = document.getElementById("loading");
+  const randomBookButton = document.getElementById("randomBookButton");
   let currentBooks = [];
   let debounceTimer;
 
@@ -229,6 +230,22 @@ ${category}
     document.body.style.overflow = "";
   }
 
+  function openRandomBook() {
+    if (currentBooks.length === 0) return;
+
+    randomBookButton.disabled = true;
+    randomBookButton.textContent = "Choosing...";
+
+    setTimeout(() => {
+      const randomIndex = Math.floor(Math.random() * currentBooks.length);
+
+      openModal(currentBooks[randomIndex]);
+
+      randomBookButton.disabled = false;
+      randomBookButton.textContent = "🎲 Discover a Random Book";
+    }, 500);
+  }
+
   function handleSearch() {
     const query = searchInput.value.trim();
 
@@ -268,6 +285,7 @@ ${category}
 });
 
   modalClose.addEventListener("click", closeModal);
+  randomBookButton.addEventListener("click", openRandomBook);
 
   modalOverlay.addEventListener("click", (event) => {
     if (event.target === modalOverlay) {
