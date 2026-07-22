@@ -581,38 +581,62 @@ body {
 }
 
 .favorites-toggle{
-
     position:fixed;
 
     top:30px;
     left:30px;
 
-    width:56px;
-    height:56px;
+    width:60px;
+    height:60px;
 
     border:none;
 
     border-radius:50%;
 
-    cursor:pointer;
-
-    font-size:24px;
-
-    background:#8C5A3C;
+    background:var(--primary-color);
 
     color:white;
 
-    z-index:900;
+    cursor:pointer;
 
-    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    font-size:22px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
 
     transition:.3s;
-
 }
 
 .favorites-toggle:hover{
 
     transform:scale(1.08);
+
+}
+
+.favorites-count{
+
+    position:absolute;
+
+    top:-6px;
+    right:-6px;
+
+    width:22px;
+    height:22px;
+
+    border-radius:50%;
+
+    background:#d9485f;
+
+    color:white;
+
+    font-size:12px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:bold;
 
 }
 

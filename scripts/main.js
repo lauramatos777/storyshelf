@@ -143,6 +143,12 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("favorites", JSON.stringify(favorites));
   }
 
+  function updateFavoritesCount(){
+
+    favoritesCount.textContent = favorites.length;
+
+}
+
   function isFavorite(bookId) {
     return favorites.some((book) => book.id === bookId);
   }
@@ -157,6 +163,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     saveFavorites();
+
+    updateFavoritesCount();
+
+    renderFavorites();
 
     button.querySelector(".favorite-icon").classList.toggle("is-favorite");
   }
@@ -391,9 +401,13 @@ ${category}
     }
   });
 
-  // ==========================
-  // INITIAL LOAD
-  // ==========================
+    // ==========================
+    // INITIAL LOAD
+    // ==========================
 
-  searchBooks("bestseller");
+    updateFavoritesCount();
+
+    renderFavorites();
+
+    searchBooks("bestseller");
 });
