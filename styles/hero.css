@@ -77,3 +77,16 @@
   color: var(--primary-color);
   letter-spacing: 0.05em;
 }
+
+.hero-title{
+
+        font-size:2.3rem;
+
+    }
+
+    .hero-text{
+
+        max-width:320px;
+        margin:auto;
+
+    }

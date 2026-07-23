@@ -1,24 +1,80 @@
+/* ==========================
+   TABLETS
+========================== */
+
+@media (max-width: 1024px){
+
+    .hero{
+        padding:4rem 2rem;
+    }
+
+    .hero-title{
+        font-size:3.5rem;
+    }
+
+    .books-grid{
+        grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+    }
+
+    .favorites-panel{
+        width:340px;
+    }
+
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
 @media (max-width: 768px) {
+
+  /* Hero */
+  .hero {
+    min-height: auto;
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+
   .hero-title {
-    font-size: 2rem;
+    font-size: 2.7rem;
   }
 
   .hero-text {
     font-size: 1rem;
     max-width: 90%;
+    margin: 0 auto;
   }
 
   .quote-text {
     font-size: 1rem;
   }
-  
+
   .quote-author {
     font-size: .85rem;
   }
 
+  /* Search */
+
   .search-bar {
     padding: 1rem;
   }
+
+  .search-form {
+    width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  /* Hero Actions */
+
+  .hero-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Recommended */
 
   .recommended-reads {
     padding: 2.5rem 1.2rem 3rem;
@@ -29,9 +85,11 @@
   }
 
   .books-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
     gap: 1.2rem;
   }
+
+  /* Modal */
 
   .book-modal {
     flex-direction: column;
@@ -54,4 +112,96 @@
   .modal-meta {
     justify-content: center;
   }
+
+  /* Favorites */
+
+  .favorites-toggle {
+    width: 48px;
+    height: 48px;
+    top: 16px;
+    left: 16px;
+  }
+
+  .favorites-panel {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100vh;
+    transition: left .3s;
+    z-index: 1000;
+  }
+
+  .favorites-panel.open {
+    left: 0;
+  }
+
+}
+
+/* ==========================
+   SMALL MOBILE
+========================== */
+
+@media (max-width:480px){
+
+    .hero{
+
+        padding:3rem 1rem;
+
+    }
+
+    .hero-title{
+
+        font-size:2.1rem;
+
+        line-height:1.2;
+
+    }
+
+    .hero-text{
+
+        font-size:.95rem;
+
+    }
+
+    .quote-text{
+
+        font-size:1rem;
+
+    }
+
+    .search-bar{
+
+        padding:0 1rem;
+
+    }
+
+    .books-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .book-card{
+
+        max-width:320px;
+
+        margin:0 auto;
+
+    }
+
+    .favorites-toggle{
+
+        width:54px;
+
+        height:54px;
+
+    }
+
+    .random-book-button{
+
+        width:100%;
+
+    }
+
 }
